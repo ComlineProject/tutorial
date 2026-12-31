@@ -1,7 +1,7 @@
 <script>
     import "../styles/global.css"
-    import { baseUrl } from "$lib/paging";
-    import ThemeToggle from "$lib/ui/ThemeToggle.svelte";
+    import { baseUrl } from "#lib/paging.ts";
+    import ThemeToggle from "#lib/ui/ThemeToggle.svelte";
 </script>
 
 

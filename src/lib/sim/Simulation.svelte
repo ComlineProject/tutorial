@@ -6,7 +6,7 @@
 	import { createSim, loadSim, type ProjectShape, type SimView } from 'comline-web-kit/sim';
 	import 'comline-web-kit/sim.css';
 	
-	import lesson from '$lib/sim/lessons/chat.lesson.json';
+	import lesson from '#lib/sim/lessons/chat.lesson.json';
 
 	let loading = $state(true);
 	let error = $state<string | null>(null);

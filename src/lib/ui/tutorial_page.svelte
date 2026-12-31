@@ -3,7 +3,7 @@
 	import PageButtons from "./page_buttons.svelte";
 
     /** The page's heading, and its name in the navigation. Both this and
-     *  `navTitle` have to be plain text: `$lib/server/parts` reads them from
+     *  `navTitle` have to be plain text: `#lib/server/parts.ts` reads them from
      *  the page's source. */
     export let title: string;
     /** A different name for the navigation. */

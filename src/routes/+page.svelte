@@ -1,8 +1,8 @@
 <script lang="ts">
     import "../styles/global.css"
 
-	import { pageUrl } from "$lib/paging";
-    import NavigationButton from "$lib/ui/navigation_button.svelte";
+	import { pageUrl } from "#lib/paging.ts";
+    import NavigationButton from "#lib/ui/navigation_button.svelte";
 
     export let data;
 </script>

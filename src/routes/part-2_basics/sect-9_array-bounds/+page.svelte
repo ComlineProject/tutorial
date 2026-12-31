@@ -1,6 +1,6 @@
 <script>
-	import TutorialPage from "$lib/ui/tutorial_page.svelte";
-	import SchemaEditor from "$lib/editor/SchemaEditor.svelte";
+	import TutorialPage from "#lib/ui/tutorial_page.svelte";
+	import SchemaEditor from "#lib/editor/SchemaEditor.svelte";
 
 	import array_bounds from "./array_bounds.ids?raw";
 </script>

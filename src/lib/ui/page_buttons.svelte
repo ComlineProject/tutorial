@@ -1,6 +1,6 @@
 <script lang="ts">
     import { page } from "$app/state";
-    import { baseUrl, pageUrl, readingOrder } from "$lib/paging";
+    import { baseUrl, pageUrl, readingOrder } from "#lib/paging.ts";
     import NavigationButton from "./navigation_button.svelte";
 
     const pages = $derived(readingOrder(page.data.parts))

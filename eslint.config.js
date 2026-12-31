@@ -23,7 +23,7 @@ export default [
 		},
 		rules: {
 			// Nav targets here are data-driven strings from `paging.ts` (built on
-			// `base`), not literal route ids, so SvelteKit's `resolve()` helper
+			// `baseUrl`), not literal route ids, so SvelteKit's `resolve()` helper
 			// doesn't apply.
 			'svelte/no-navigation-without-resolve': 'off'
 		}

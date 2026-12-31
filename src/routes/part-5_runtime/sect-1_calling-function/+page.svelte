@@ -1,10 +1,10 @@
 <script lang="ts">
-	import TutorialPage from '$lib/ui/tutorial_page.svelte';
-	import Simulation from '$lib/sim/Simulation.svelte';
-	import SchemaEditor from '$lib/editor/SchemaEditor.svelte';
+	import TutorialPage from '#lib/ui/tutorial_page.svelte';
+	import Simulation from '#lib/sim/Simulation.svelte';
+	import SchemaEditor from '#lib/editor/SchemaEditor.svelte';
 
 	import protocol from "./protocol.ids?raw";
-	import chat from "$lib/sim/lessons/chat.ids?raw"
+	import chat from "#lib/sim/lessons/chat.ids?raw"
 </script>
 
 <TutorialPage title="Calling functions">

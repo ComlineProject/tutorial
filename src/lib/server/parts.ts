@@ -1,4 +1,4 @@
-import type { Page, Part } from "$lib/paging"
+import type { Page, Part } from "#lib/paging.ts"
 
 
 const PAGE_FILE = /^\/src\/routes\/part-(\d+)_[^/]+(?:\/sect-(\d+)_[^/]+)?\/\+page\.svelte$/
