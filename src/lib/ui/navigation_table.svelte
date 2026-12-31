@@ -1,7 +1,7 @@
 <script lang="ts">
     import "../../styles/global.css"
     import { page } from "$app/state";
-    import { pageUrl, type Page, type Part } from "$lib/paging";
+    import { pageUrl, type Page, type Part } from "#lib/paging.ts";
 
     const isCurrent = ({ path }: Page) => path === page.route.id
     /** A part starts open when the reader is on it or one of its sections. */

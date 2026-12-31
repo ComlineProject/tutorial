@@ -1,5 +1,4 @@
-import { dev } from "$app/environment"
-import { base } from "$app/paths"
+import { resolve } from "$app/paths"
 
 
 export interface Page {
@@ -14,10 +13,10 @@ export interface Part extends Page {
     sections: Page[]
 }
 
-// The parts themselves are read from the route folders, by `$lib/server/parts`.
+// The parts themselves are read from the route folders, by `#lib/server/parts.ts`.
 // Every page gets them as `page.data.parts`.
 
-export const baseUrl = dev ? '/' : base + '/'
+export const baseUrl = resolve('/')
 
 export const pageUrl = (page: Page): string => baseUrl + page.path.slice(1)
 

@@ -1,6 +1,6 @@
 <script>
-	import SchemaEditor from "$lib/editor/SchemaEditor.svelte";
-	import TutorialPage from "$lib/ui/tutorial_page.svelte";
+	import SchemaEditor from "#lib/editor/SchemaEditor.svelte";
+	import TutorialPage from "#lib/ui/tutorial_page.svelte";
 
 	import consts from "./consts.ids?raw";
 </script>

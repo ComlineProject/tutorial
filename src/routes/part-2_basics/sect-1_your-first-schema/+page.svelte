@@ -1,7 +1,7 @@
 <script>
-	import TutorialPage from "$lib/ui/tutorial_page.svelte";
-	import SchemaEditor from "$lib/editor/SchemaEditor.svelte";
-	import Code from "$lib/editor/Code.svelte";
+	import TutorialPage from "#lib/ui/tutorial_page.svelte";
+	import SchemaEditor from "#lib/editor/SchemaEditor.svelte";
+	import Code from "#lib/editor/Code.svelte";
 
 	import schema from "./schema.ids?raw";
 </script>

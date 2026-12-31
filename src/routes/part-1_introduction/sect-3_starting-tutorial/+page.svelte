@@ -1,6 +1,6 @@
 <script>
-	import DefaultLanguagePicker from "$lib/ui/DefaultLanguagePicker.svelte";
-	import TutorialPage from "$lib/ui/tutorial_page.svelte";
+	import DefaultLanguagePicker from "#lib/ui/DefaultLanguagePicker.svelte";
+	import TutorialPage from "#lib/ui/tutorial_page.svelte";
 </script>
 
 
