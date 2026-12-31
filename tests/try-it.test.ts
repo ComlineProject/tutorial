@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-// The "Try it" lesson runs the playground's simulate view (comline-web-kit)
+// The "Calling functions" lesson runs the playground's simulate view (comline-web-kit)
 // on a Chat client and server: a call gets a reply, and once the server drops
 // `send`, the next call times out.
-test('try it: a call is answered, then times out once the server drops it', async ({ page }) => {
-	await page.goto('/part-1_introduction/sect-3_try-it');
+test('calling functions: a call is answered, then times out once the server drops it', async ({ page }) => {
+	await page.goto('/part-5_runtime/sect-1_calling-function/');
 
 	const send = page
 		.locator('.cl-sim .call-block')

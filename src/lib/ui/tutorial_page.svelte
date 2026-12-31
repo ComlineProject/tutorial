@@ -1,9 +1,14 @@
 <script lang="ts">
-	import NavigationButton from "./navigation_button.svelte";
 	import NavigationTable from "./navigation_table.svelte";
+	import PageButtons from "./page_buttons.svelte";
 
-    export let previous_url: string | null;
-    export let next_url: string | null;
+    /** The page's heading, and its name in the navigation. Both this and
+     *  `navTitle` have to be plain text: `$lib/server/parts` reads them from
+     *  the page's source. */
+    export let title: string;
+    /** A different name for the navigation. */
+    // svelte-ignore export_let_unused
+    export let navTitle: string | undefined = undefined;
 </script>
 
 
@@ -15,6 +20,7 @@
         <div class="body" class:split={$$slots.workspace}>
             <div class="scroll">
                 <div class="content">
+                    <h2>{title}</h2>
                     <slot/>
                 </div>
             </div>
@@ -25,14 +31,7 @@
             {/if}
         </div>
 
-        <div class="buttons">
-            <NavigationButton href_url={previous_url ?? ''}
-                text="Back" disabled={previous_url === null}
-            />
-            <NavigationButton href_url={next_url ?? ''}
-                text="Next" disabled={next_url === null}
-            />
-        </div>
+        <PageButtons/>
     </div>
 </div>
 
@@ -73,17 +72,6 @@
         max-width: 48rem;
         margin: 0 auto;
         padding: 0 8px 12px;
-    }
-    .buttons {
-        display: flex;
-        flex: none;
-        gap: 4pt;
-        padding: 10px 8px;
-
-        align-items: center;
-        justify-content: center;
-
-        border-top: 3px ridge var(--border);
     }
 
     /* Split: the lesson on the left, read top to bottom, and the workspace on

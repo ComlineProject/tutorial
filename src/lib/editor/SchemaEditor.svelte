@@ -18,9 +18,11 @@
 	interface Props {
 		/** The schema's file name; its stem is the namespace. */
 		file: string;
+
 		/** What the editor starts with. */
 		source: string;
 	}
+
 	let { file, source }: Props = $props();
 
 	const TARGETS = [
@@ -30,13 +32,17 @@
 
 	let target = $state('rust');
 	let compiling = $state(false);
+	
 	/** The errors from the last compile, if it had any. */
 	let errors = $state<LspDiagnostic[]>([]);
+	
 	/** What the last compile generated, or `null` before the first. */
 	let output = $state<GeneratedFile[] | null>(null);
 	let shown = $state(0);
+	
 	/** The schema changed since the last compile. */
 	let stale = $state(false);
+
 	/** The compiler itself failed (not the schema). */
 	let failure = $state<string | null>(null);
 
@@ -49,6 +55,7 @@
 	function editor(host: HTMLElement) {
 		compiler = createCompiler({ onError: (message) => (failure = message) });
 		doc = source;
+		
 		const view = mountEditor(
 			host,
 			makeState(source, {
@@ -61,6 +68,7 @@
 				}
 			})
 		);
+
 		return {
 			destroy() {
 				view.destroy();
@@ -74,8 +82,10 @@
 		if (!compiler) return;
 		compiling = true;
 		failure = null;
+
 		const report = await compiler.compileProject(project());
 		errors = report.files.flatMap((f) => f.diagnostics).filter((d) => d.severity === 1);
+
 		if (errors.length > 0) {
 			output = null;
 		} else {
@@ -84,6 +94,7 @@
 			output = generated.error ? null : generated.files;
 			shown = 0;
 		}
+		
 		stale = false;
 		compiling = false;
 	}
@@ -100,11 +111,13 @@
 			parent: host,
 			state: EditorState.create({ extensions: [...readOnlyExtensions(), grammar.of([])] })
 		});
+		
 		async function show(f: GeneratedFile) {
 			view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: f.contents } });
 			const load = GRAMMARS[f.path.split('.').pop() ?? ''];
 			view.dispatch({ effects: grammar.reconfigure(load ? await load() : []) });
 		}
+
 		void show(generatedFile);
 		return { update: show, destroy: () => view.destroy() };
 	}

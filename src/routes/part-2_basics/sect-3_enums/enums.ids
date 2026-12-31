@@ -1,0 +1,5 @@
+/// The kind of foo
+enum Foo {
+    Fee
+    Faa
+}

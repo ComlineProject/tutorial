@@ -1,0 +1,10 @@
+/// Someone to greet.
+struct Person {
+    name: string
+}
+
+/// Ask for a greeting, get one back.
+protocol Greeter {
+    /// Returns "Hello, <name>!".
+    function greet(who: Person) -> string;
+}

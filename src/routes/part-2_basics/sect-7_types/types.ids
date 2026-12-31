@@ -1,0 +1,1 @@
+type SmallInteger = u8

@@ -1,33 +1,29 @@
 <script lang="ts">
     import "../../styles/global.css"
     import { page } from "$app/state";
-    import { PARTS, pageUrl, type Part } from "$lib/paging";
+    import { pageUrl, type Page, type Part } from "$lib/paging";
 
-    // Paths compare without their trailing slash (the site uses `trailingSlash: 'always'`).
-    const trim = (path: string) => path.replace(/\/$/, "")
-    const current = $derived(trim(page.url.pathname))
-
-    const isCurrent = (id: string) => trim(pageUrl(id) ?? "") === current
+    const isCurrent = ({ path }: Page) => path === page.route.id
     /** A part starts open when the reader is on it or one of its sections. */
     const holdsCurrent = (part: Part) =>
-        isCurrent(part.id) || part.sections.some(section => isCurrent(section.id))
+        isCurrent(part) || part.sections.some(isCurrent)
 </script>
 
 
 <nav class="nav" aria-label="Tutorial contents">
     <ul class="tree">
-        {#each PARTS as part, i (part.id)}
+        {#each page.data.parts as part, i (part.path)}
             <li>
                 <details open={holdsCurrent(part)}>
                     <summary>
-                        <a href={pageUrl(part.id)} aria-current={isCurrent(part.id) ? "page" : undefined}>
+                        <a href={pageUrl(part)} aria-current={isCurrent(part) ? "page" : undefined}>
                             <span class="num">{i + 1}.</span> <span>{part.name}</span>
                         </a>
                     </summary>
                     <ul class="sections">
-                        {#each part.sections as section, j (section.id)}
+                        {#each part.sections as section, j (section.path)}
                             <li>
-                                <a href={pageUrl(section.id)} aria-current={isCurrent(section.id) ? "page" : undefined}>
+                                <a href={pageUrl(section)} aria-current={isCurrent(section) ? "page" : undefined}>
                                     <span class="num">{i + 1}.{j + 1}</span> <span>{section.name}</span>
                                 </a>
                             </li>
