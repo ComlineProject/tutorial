@@ -1,0 +1,2 @@
+/// Someone to greet.
+const FOO: u8 = 1

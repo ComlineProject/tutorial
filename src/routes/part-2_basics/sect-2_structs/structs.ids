@@ -1,0 +1,4 @@
+/// Someone to greet.
+struct Foo {
+    name: string
+}

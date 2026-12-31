@@ -1,0 +1,6 @@
+//! A package about foos.
+congregation foo
+specification_version = 1
+
+dependencies = {}
+

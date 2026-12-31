@@ -1,0 +1,1 @@
+type Rabbits = u8[max 5]

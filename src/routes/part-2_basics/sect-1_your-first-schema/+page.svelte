@@ -1,25 +1,15 @@
 <script>
-	import { pageUrl } from "$lib/paging";
 	import TutorialPage from "$lib/ui/tutorial_page.svelte";
 	import SchemaEditor from "$lib/editor/SchemaEditor.svelte";
 	import Code from "$lib/editor/Code.svelte";
 
-	const hello = `/// Someone to greet.
-struct Person {
-    name: string
-}
-
-/// Ask for a greeting, get one back.
-protocol Greeter {
-    /// Returns "Hello, <name>!".
-    function greet(who: Person) -> string;
-}
-`;
+	import schema from "./schema.ids?raw";
 </script>
 
 
-<TutorialPage previous_url={pageUrl("p2")} next_url={pageUrl("p2-s2")}>
-	<h2>Your first schema</h2>
+<TutorialPage title="What is a Schema?" navTitle="Your first schema">
+	<p>In a Schema you can define data types and protocols.</p>
+	
 	<p>
 		A schema describes the data two programs exchange and the calls one makes on the other. The one
 		in the editor has a <Code src="struct" />, <Code src="Person" />, and a <Code src="protocol" />,
@@ -40,5 +30,5 @@ protocol Greeter {
 		<li>Hover over a name to see what it is, or start typing a type to get suggestions.</li>
 	</ul>
 
-	<SchemaEditor slot="workspace" file="hello.ids" source={hello} />
+	<SchemaEditor slot="workspace" file="schema.ids" source={schema} />
 </TutorialPage>
