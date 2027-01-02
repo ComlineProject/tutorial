@@ -28,3 +28,8 @@ https://github.com/sveltejs/learn.svelte.dev/blob/main/src/routes/tutorial/%5Bsl
 
 https://learn.svelte.dev/tutorial/welcome-to-svelte
 
+## License
+
+GPL-3.0-only ([LICENSE](LICENSE)), like the playground's editor kit it's built on.
+The Comline mark (`static/favicon.png`) isn't covered: it's
+[Comline's trademark](https://github.com/ComlineProject/brand/blob/main/TRADEMARK.md).
